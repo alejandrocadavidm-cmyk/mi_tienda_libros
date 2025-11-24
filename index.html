@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Librería de Segunda Mano</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f5f7;
+      color: #1f2933;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.03em;
+    }
+
+    .logo span {
+      color: #2563eb;
+    }
+
+    .cart-badge {
+      position: relative;
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-badge span {
+      font-size: 0.85rem;
+      background: #2563eb;
+      color: white;
+      border-radius: 999px;
+      padding: 0.1rem 0.5rem;
+      min-width: 1.4rem;
+      text-align: center;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1rem auto 2rem;
+      padding: 0 1rem 2rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2563eb0f, #10b9810f);
+      border-radius: 1.5rem;
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text p {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 1rem;
+      max-width: 30rem;
+    }
+
+    .hero-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      font-size: 0.8rem;
+      color: #2563eb;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-img {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e5e7eb;
+    }
+
+    .hero-img h2 {
+      font-size: 1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-stat-card {
+      border-radius: 0.9rem;
+      padding: 0.7rem;
+      background: #f9fafb;
+      border: 1px dashed #e5e7eb;
+    }
+
+    .hero-stat-card strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Sección nuevo libro */
+    .new-book {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e5e7eb;
+      margin-bottom: 1.3rem;
+    }
+
+    .new-book-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .new-book-header h2 {
+      font-size: 1rem;
+    }
+
+    .new-book-toggle {
+      border: none;
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: #111827;
+      color: white;
+      white-space: nowrap;
+    }
+
+    .new-book-description {
+      font-size: 0.8rem;
+      color: #4b5563;
+      margin-bottom: 0.7rem;
+    }
+
+    .new-book-form {
+      display: none; /* empieza oculto */
+    }
+
+    .new-book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .new-book-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.8rem;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .helper-text {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .error-text {
+      font-size: 0.75rem;
+      color: #dc2626;
+      margin-top: 0.25rem;
+    }
+
+    /* Filtros de búsqueda */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .filters-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      flex: 1 1 200px;
+    }
+
+    .filters label {
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+
+    .input-control {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 120px;
+      flex: 1;
+    }
+
+    .input-control input,
+    .input-control select,
+    .input-control textarea {
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.7rem;
+      border: 1px solid #d1d5db;
+      background: white;
+      font-size: 0.85rem;
+      outline: none;
+      resize: vertical;
+    }
+
+    .input-control input:focus,
+    .input-control select:focus,
+    .input-control textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px #2563eb33;
+    }
+
+    .btn-clear {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: #111827;
+      color: white;
+      white-space: nowrap;
+    }
+
+    /* Grid de libros */
+    .books-section {
+      display: grid;
+      grid-template-columns: 3fr minmax(260px, 1.3fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .book-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .book-cover {
+      width: 100%;
+      height: 180px;
+      border-radius: 0.75rem;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+
+    .book-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .book-author {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .book-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .badge {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 0.7rem;
+    }
+
+    .book-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .book-description {
+      font-size: 0.75rem;
+      color: #4b5563;
+      line-height: 1.3;
+    }
+
+    .book-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.3rem;
+      gap: 0.5rem;
+    }
+
+    .btn-add {
+      flex: 1;
+      padding: 0.45rem 0.7rem;
+      border-radius: 0.7rem;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-add:hover {
+      filter: brightness(1.05);
+    }
+
+    .small-info {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    /* Carrito */
+    .cart {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e5e7eb;
+      position: sticky;
+      top: 5.5rem;
+    }
+
+    .cart h2 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cart-items {
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 0.75rem;
+      padding-right: 0.25rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed #e5e7eb;
+      font-size: 0.8rem;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-title {
+      font-weight: 500;
+    }
+
+    .cart-item-meta {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .cart-remove {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .cart-footer {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .btn-checkout {
+      margin-top: 0.3rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 0.7rem;
+      border: none;
+      background: #111827;
+      color: white;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-checkout:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .cart-note {
+      font-size: 0.7rem;
+      color: #6b7280;
+      line-height: 1.3;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .books-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cart {
+        position: static;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <nav class="nav">
+    <div class="logo">
+      Libros<span>ReUsados</span>
+    </div>
+    <div class="cart-badge" id="cartToggle">
+      🛒 Carrito
+      <span id="cartCount">0</span>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Sección principal -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-highlight">
+        📚 Libros de segunda | Cuida tu bolsillo y el planeta
+      </div>
+      <h1>Compra y vende libros de segunda mano fácilmente.</h1>
+      <p>
+        Publica tus libros usados y encuentra nuevas historias sin gastar tanto.
+        Esta página es un ejemplo que puedes editar para tu propio negocio.
+      </p>
+      <p class="small-info">
+        Tip: cámbiame el texto y los libros de ejemplo en el código para adaptarlo a tu ciudad o colegio.
+      </p>
+    </div>
+
+    <div class="hero-img">
+      <h2>Datos rápidos</h2>
+      <div class="hero-stats">
+        <div class="hero-stat-card">
+          <strong>💸 Ahorro</strong>
+          <span>Hasta 70% menos que nuevo.</span>
+        </div>
+        <div class="hero-stat-card">
+          <strong>🌱 Reutiliza</strong>
+          <span>Le das otra vida a tus libros.</span>
+        </div>
+        <div class="hero-stat-card">
+          <strong>🎓 Estudio</strong>
+          <span>Perfecto para libros escolares.</span>
+        </div>
+        <div class="hero-stat-card">
+          <strong>📦 Local</strong>
+          <span>Organiza entregas en persona.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUEVA SECCIÓN: Registrar nuevo libro -->
+  <section class="new-book">
+    <div class="new-book-header">
+      <div>
+        <h2>Registrar nuevo libro</h2>
+        <p class="new-book-description">
+          Usa este formulario para ir agregando tus propios libros a la lista. Solo lo ves tú (no guarda en una base de datos, solo en la página mientras está abierta).
+        </p>
+      </div>
+      <button class="new-book-toggle" id="toggleNewBook">
+        Mostrar formulario
+      </button>
+    </div>
+
+    <form id="newBookForm" class="new-book-form">
+      <div class="new-book-grid">
+        <div class="input-control">
+          <label for="nbTitle">Título *</label>
+          <input type="text" id="nbTitle" required />
+        </div>
+        <div class="input-control">
+          <label for="nbAuthor">Autor *</label>
+          <input type="text" id="nbAuthor" required />
+        </div>
+        <div class="input-control">
+          <label for="nbPrice">Precio (COP) *</label>
+          <input type="number" id="nbPrice" min="0" required />
+        </div>
+        <div class="input-control">
+          <label for="nbCondition">Estado *</label>
+          <select id="nbCondition" required>
+            <option value="">Selecciona</option>
+            <option value="Como nuevo">Como nuevo</option>
+            <option value="Muy buen estado">Muy buen estado</option>
+            <option value="Buen estado">Buen estado</option>
+            <option value="Usado, pero completo">Usado, pero completo</option>
+          </select>
+        </div>
+        <div class="input-control">
+          <label for="nbCategory">Categoría *</label>
+          <select id="nbCategory" required>
+            <option value="">Selecciona</option>
+            <option value="novela">Novela</option>
+            <option value="fantasia">Fantasía</option>
+            <option value="estudio">Estudio / Colegio</option>
+            <option value="no-ficcion">No ficción</option>
+          </select>
+        </div>
+        <div class="input-control">
+          <label for="nbImage">URL de imagen (opcional)</label>
+          <input type="url" id="nbImage" placeholder="https://..." />
+          <span class="helper-text">Si la dejas vacía, se usará una imagen genérica.</span>
+        </div>
+        <div class="input-control" style="grid-column: 1 / -1;">
+          <label for="nbDescription">Descripción</label>
+          <textarea id="nbDescription" rows="2" placeholder="Ej: Subrayado en algunas partes, perfecto para estudiar."></textarea>
+        </div>
+      </div>
+      <div class="new-book-actions">
+        <button type="submit" class="btn-primary">Añadir libro a la lista</button>
+      </div>
+      <div id="newBookError" class="error-text" style="display:none;"></div>
+    </form>
+  </section>
+
+  <!-- Filtros -->
+  <section class="filters">
+    <div class="filters-group">
+      <div class="input-control">
+        <label for="searchInput">Buscar por título o autor</label>
+        <input type="text" id="searchInput" placeholder="Ej. Harry Potter, García Márquez..." />
+      </div>
+
+      <div class="input-control">
+        <label for="categoryFilter">Categoría</label>
+        <select id="categoryFilter">
+          <option value="todas">Todas</option>
+          <option value="novela">Novela</option>
+          <option value="fantasia">Fantasía</option>
+          <option value="estudio">Estudio / Colegio</option>
+          <option value="no-ficcion">No ficción</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters-group">
+      <div class="input-control">
+        <label for="minPrice">Precio mínimo</label>
+        <input type="number" id="minPrice" placeholder="0" min="0" />
+      </div>
+
+      <div class="input-control">
+        <label for="maxPrice">Precio máximo</label>
+        <input type="number" id="maxPrice" placeholder="100000" min="0" />
+      </div>
+    </div>
+
+    <button class="btn-clear" id="clearFilters">Limpiar filtros</button>
+  </section>
+
+  <!-- Libros y carrito -->
+  <section class="books-section">
+    <div>
+      <div class="small-info" style="margin-bottom: 0.4rem;">
+        Mostrando <span id="resultsCount">0</span> libro(s)
+      </div>
+      <div class="books-grid" id="booksGrid">
+        <!-- Aquí se pintan los libros con JS -->
+      </div>
+    </div>
+
+    <aside class="cart" id="cartPanel">
+      <h2>Tu carrito</h2>
+      <div class="cart-items" id="cartItems">
+        <!-- Items del carrito -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total:</span>
+          <span id="cartTotal">$0</span>
+        </div>
+        <button class="btn-checkout" id="checkoutBtn" disabled>
+          Finalizar pedido por WhatsApp
+        </button>
+        <p class="cart-note">
+          Al hacer clic, se abrirá un mensaje con el resumen del pedido para que puedas acordar pago y entrega con tus clientes (esta parte la adaptas tú).
+        </p>
+      </div>
+    </aside>
+  </section>
+
+  <footer>
+    Hecho con ❤️ | Edita este texto para poner tu nombre o el de tu tienda.
+  </footer>
+</main>
+
+<script>
+  // ==============================
+  // 1. Datos de libros de ejemplo
+  // Cambia estos datos por tus libros reales
+  // IMPORTANTE: ahora usamos "let" en vez de "const"
+  // ==============================
+  let books = [
+    {
+      id: 1,
+      title: "Cien años de soledad",
+      author: "Gabriel García Márquez",
+      price: 35000,
+      condition: "Muy buen estado",
+      category: "novela",
+      image:
+        "https://images.pexels.com/photos/46274/pexels-photo-46274.jpeg?auto=compress&cs=tinysrgb&w=800",
+      description: "Edición de bolsillo, algunas marcas leves en la portada."
+    },
+    {
+      id: 2,
+      title: "Harry Potter y la piedra filosofal",
+      author: "J.K. Rowling",
+      price: 28000,
+      condition: "Como nuevo",
+      category: "fantasia",
+      image:
+        "https://images.pexels.com/photos/46274/pexels-photo-46274.jpeg?auto=compress&cs=tinysrgb&w=800",
+      description: "Perfecto estado, ideal para fans o para empezar la saga."
+    },
+    {
+      id: 3,
+      title: "Álgebra de Baldor",
+      author: "Aurelio Baldor",
+      price: 30000,
+      condition: "Usado, pero completo",
+      category: "estudio",
+      image:
+        "https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&w=800",
+      description: "Útil para colegio, incluye ejercicios resueltos."
+    },
+    {
+      id: 4,
+      title: "El poder del ahora",
+      author: "Eckhart Tolle",
+      price: 25000,
+      condition: "Buen estado",
+      category: "no-ficcion",
+      image:
+        "https://images.pexels.com/photos/46274/pexels-photo-46274.jpeg?auto=compress&cs=tinysrgb&w=800",
+      description: "Libro de crecimiento personal, con pocas marcas de uso."
+    },
+    {
+      id: 5,
+      title: "Fisica 11° Bachillerato",
+      author: "Varios autores",
+      price: 22000,
+      condition: "Subrayado",
+      category: "estudio",
+      image:
+        "https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&w=800",
+      description:
+        "Subrayado en algunas partes, perfecto para repasar para el colegio."
+    }
+  ];
+
+  // ==============================
+  // 2. Estado del carrito
+  // ==============================
+  let cart = [];
+
+  // ==============================
+  // 3. Función para formatear precios
+  // ==============================
+  function formatPrice(value) {
+    return "$" + value.toLocaleString("es-CO");
+  }
+
+  // ==============================
+  // 4. Renderizar libros
+  // ==============================
+  const booksGrid = document.getElementById("booksGrid");
+  const resultsCount = document.getElementById("resultsCount");
+
+  function renderBooks(list) {
+    booksGrid.innerHTML = "";
+    resultsCount.textContent = list.length;
+
+    if (list.length === 0) {
+      booksGrid.innerHTML =
+        '<p style="font-size:0.9rem;color:#6b7280;">No encontramos libros con esos filtros.</p>';
+      return;
+    }
+
+    list.forEach((book) => {
+      const card = document.createElement("article");
+      card.className = "book-card";
+
+      card.innerHTML = `
+        <img src="${book.image}" alt="${book.title}" class="book-cover" />
+        <div>
+          <h3 class="book-title">${book.title}</h3>
+          <p class="book-author">${book.author}</p>
+        </div>
+        <div class="book-meta">
+          <span class="badge">${book.condition}</span>
+          <span class="book-price">${formatPrice(book.price)}</span>
+        </div>
+        <p class="book-description">${book.description}</p>
+        <div class="book-actions">
+          <button class="btn-add" data-id="${book.id}">
+            Añadir al carrito
+          </button>
+          <span class="small-info">${book.category}</span>
+        </div>
+      `;
+
+      booksGrid.appendChild(card);
+    });
+
+    document.querySelectorAll(".btn-add").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = parseInt(btn.getAttribute("data-id"), 10);
+        addToCart(id);
+      });
+    });
+  }
+
+  // ==============================
+  // 5. Filtros
+  // ==============================
+  const searchInput = document.getElementById("searchInput");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const minPrice = document.getElementById("minPrice");
+  const maxPrice = document.getElementById("maxPrice");
+  const clearFilters = document.getElementById("clearFilters");
+
+  function applyFilters() {
+    const searchText = searchInput.value.toLowerCase().trim();
+    const category = categoryFilter.value;
+    const min = minPrice.value ? parseInt(minPrice.value, 10) : 0;
+    const max = maxPrice.value ? parseInt(maxPrice.value, 10) : Infinity;
+
+    const filtered = books.filter((book) => {
+      const matchesText =
+        book.title.toLowerCase().includes(searchText) ||
+        book.author.toLowerCase().includes(searchText);
+
+      const matchesCategory =
+        category === "todas" ? true : book.category === category;
+
+      const matchesPrice = book.price >= min && book.price <= max;
+
+      return matchesText && matchesCategory && matchesPrice;
+    });
+
+    renderBooks(filtered);
+  }
+
+  searchInput.addEventListener("input", applyFilters);
+  categoryFilter.addEventListener("change", applyFilters);
+  minPrice.addEventListener("input", applyFilters);
+  maxPrice.addEventListener("input", applyFilters);
+
+  clearFilters.addEventListener("click", () => {
+    searchInput.value = "";
+    categoryFilter.value = "todas";
+    minPrice.value = "";
+    maxPrice.value = "";
+    renderBooks(books);
+  });
+
+  // ==============================
+  // 6. Carrito
+  // ==============================
+  const cartItems = document.getElementById("cartItems");
+  const cartTotal = document.getElementById("cartTotal");
+  const cartCount = document.getElementById("cartCount");
+  const checkoutBtn = document.getElementById("checkoutBtn");
+  const cartPanel = document.getElementById("cartPanel");
+  const cartToggle = document.getElementById("cartToggle");
+
+  function addToCart(bookId) {
+    const existing = cart.find((item) => item.id === bookId);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      const book = books.find((b) => b.id === bookId);
+      cart.push({ ...book, quantity: 1 });
+    }
+    updateCartUI();
+  }
+
+  function removeFromCart(bookId) {
+    cart = cart.filter((item) => item.id !== bookId);
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+      cartItems.innerHTML =
+        '<p style="font-size:0.8rem;color:#6b7280;">Tu carrito está vacío.</p>';
+      checkoutBtn.disabled = true;
+    } else {
+      cart.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        row.innerHTML = `
+          <div>
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-meta">
+              ${item.quantity} x ${formatPrice(item.price)}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div>${formatPrice(item.price * item.quantity)}</div>
+            <button class="cart-remove" data-id="${item.id}">Quitar</button>
+          </div>
+        `;
+
+        cartItems.appendChild(row);
+      });
+
+      document.querySelectorAll(".cart-remove").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = parseInt(btn.getAttribute("data-id"), 10);
+          removeFromCart(id);
+        });
+      });
+
+      checkoutBtn.disabled = false;
+    }
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+    cartTotal.textContent = formatPrice(total);
+    cartCount.textContent = count;
+  }
+
+  cartToggle.addEventListener("click", () => {
+    if (window.innerWidth <= 900) {
+      cartPanel.style.display =
+        cartPanel.style.display === "none" || !cartPanel.style.display
+          ? "block"
+          : "none";
+    } else {
+      window.scrollTo({ top: cartPanel.offsetTop - 80, behavior: "smooth" });
+    }
+  });
+
+  // ==============================
+  // 7. Botón de checkout (WhatsApp)
+  // ==============================
+  checkoutBtn.addEventListener("click", () => {
+    if (cart.length === 0) return;
+
+    const lines = cart.map(
+      (item) =>
+        `• ${item.title} x${item.quantity} - ${formatPrice(
+          item.price * item.quantity
+        )}`
+    );
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
+
+    const message =
+      "Hola, quiero hacer este pedido de libros:%0A%0A" +
+      lines.join("%0A") +
+      "%0ATotal: " +
+      formatPrice(total) +
+      "%0A%0A¿Me confirmas disponibilidad y forma de entrega?";
+
+    const phone = "573001112233"; // Cambia por tu número
+    const url = `https://wa.me/${phone}?text=${message}`;
+    window.open(url, "_blank");
+  });
+
+  // ==============================
+  // 8. Sección "Nuevo libro": lógica
+  // ==============================
+  const toggleNewBookBtn = document.getElementById("toggleNewBook");
+  const newBookForm = document.getElementById("newBookForm");
+  const newBookError = document.getElementById("newBookError");
+
+  const nbTitle = document.getElementById("nbTitle");
+  const nbAuthor = document.getElementById("nbAuthor");
+  const nbPrice = document.getElementById("nbPrice");
+  const nbCondition = document.getElementById("nbCondition");
+  const nbCategory = document.getElementById("nbCategory");
+  const nbImage = document.getElementById("nbImage");
+  const nbDescription = document.getElementById("nbDescription");
+
+  toggleNewBookBtn.addEventListener("click", () => {
+    const isHidden = newBookForm.style.display === "none" || newBookForm.style.display === "";
+    newBookForm.style.display = isHidden ? "block" : "none";
+    toggleNewBookBtn.textContent = isHidden ? "Ocultar formulario" : "Mostrar formulario";
+  });
+
+  newBookForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    newBookError.style.display = "none";
+    newBookError.textContent = "";
+
+    const title = nbTitle.value.trim();
+    const author = nbAuthor.value.trim();
+    const priceValue = parseInt(nbPrice.value, 10);
+    const condition = nbCondition.value;
+    const category = nbCategory.value;
+    const image = nbImage.value.trim();
+    const description = nbDescription.value.trim() || "Libro de segunda mano en buen estado.";
+
+    if (!title || !author || !nbPrice.value || !condition || !category) {
+      newBookError.textContent = "Por favor completa todos los campos marcados con *.";
+      newBookError.style.display = "block";
+      return;
+    }
+
+    if (isNaN(priceValue) || priceValue < 0) {
+      newBookError.textContent = "El precio debe ser un número válido mayor o igual a 0.";
+      newBookError.style.display = "block";
+      return;
+    }
+
+    const defaultImage =
+      "https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&w=800";
+
+    const newId = books.length > 0 ? Math.max(...books.map((b) => b.id)) + 1 : 1;
+
+    const newBook = {
+      id: newId,
+      title,
+      author,
+      price: priceValue,
+      condition,
+      category,
+      image: image || defaultImage,
+      description
+    };
+
+    books.push(newBook);
+
+    nbTitle.value = "";
+    nbAuthor.value = "";
+    nbPrice.value = "";
+    nbCondition.value = "";
+    nbCategory.value = "";
+    nbImage.value = "";
+    nbDescription.value = "";
+
+    applyFilters(); // respeta los filtros actuales
+  });
+
+  // ==============================
+  // 9. Inicio
+  // ==============================
+  renderBooks(books);
+  updateCartUI();
+</script>
+</body>
+</html>
